@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campanhas Turbo • Demonstração</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aQMr+nPdYE432Km8R2TJ6bbHtMgadM/A/KNKvwcFaWM=' 'sha256-gWQmyHs8sNkMCAHujUOu3tXYAljNlIti9xSGiTY0eoI=' 'sha256-ER4j32SL2OUHOZ9GyrPvQ+9bXhvBoEEhXYUjIbJ9Sps=' 'sha256-W4eD9KXyAOMXuAETVua3worzNW9P8lgO+SSzmYJTY8k='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<style>
+:root{--bg:#F5F7FB;--card:#FFFFFF;--ink:#0F172A;--mut:#526079;--line:#DCE2EC;--soft:#F1F4F9;--act:#2563EB;--actink:#FFFFFF;--navy:#0B1220;--yel:#FACC15;--ok:#14532D;--okbg:#DCFCE7;--warn:#7C2D12;--warnbg:#FEF3C7;--bad:#7F1D1D;--badbg:#FEE2E2;--info:#1E3A8A;--infobg:#DBEAFE;--sel:#EFF6FF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A0F1A;--card:#111A2B;--ink:#E6ECF5;--mut:#9FB0C9;--line:#26334A;--soft:#18233A;--act:#5B8DEF;--actink:#06101F;--ok:#BBF7D0;--okbg:#14351F;--warn:#FDE68A;--warnbg:#3A2B0B;--bad:#FECACA;--badbg:#3F1616;--info:#BFDBFE;--infobg:#15284A;--sel:#16263F}}
+:root[data-theme=dark]{--bg:#0A0F1A;--card:#111A2B;--ink:#E6ECF5;--mut:#9FB0C9;--line:#26334A;--soft:#18233A;--act:#5B8DEF;--actink:#06101F;--ok:#BBF7D0;--okbg:#14351F;--warn:#FDE68A;--warnbg:#3A2B0B;--bad:#FECACA;--badbg:#3F1616;--info:#BFDBFE;--infobg:#15284A;--sel:#16263F}
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+#app{display:flex;flex-wrap:wrap;min-height:100vh}
+.side{flex:1 1 210px;max-width:100%;background:var(--navy);color:#C9D3E4;padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.logo{font-size:16px;font-weight:700;color:#fff;padding:4px 8px 12px}.logo b,.logo span{color:var(--yel)}
+.ng{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#8696B3;padding:12px 8px 4px}
+.ni{display:block;width:100%;text-align:left;min-height:38px;padding:8px;border:0;border-radius:6px;background:none;color:#C9D3E4;font-weight:600}
+.ni:hover{background:#18233A}.ni[aria-current=page],.ni[aria-pressed=true]{background:var(--act);color:#fff}
+.mode{margin-top:auto}
+main{flex:999 1 620px;min-width:0;padding:0 18px 28px;display:flex;flex-direction:column;gap:12px}
+.banner{margin:0 -18px;padding:7px 18px;font-weight:700;font-size:12px}.banner.demo{background:var(--yel);color:#1A1300}.banner.prod{background:var(--navy);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.top h1{margin:0;font-size:20px}
+.grow{flex:1}h2{margin:0 0 4px;font-size:15px}h3{margin:8px 0 4px;font-size:13px}p{margin:4px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.pad{padding:14px}
+.mut{color:var(--mut)}.small{font-size:11.5px}.note{margin:0;padding:6px 12px;background:var(--infobg);color:var(--info)}
+.b{min-height:36px;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-weight:600;white-space:nowrap}
+.b:hover{border-color:var(--ink)}.b:disabled{opacity:.45;cursor:default}.b.pri{background:var(--act);border-color:var(--act);color:var(--actink)}.b.sm{min-height:28px;padding:3px 9px}
+.in{width:100%;min-height:36px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card)}.in.auto{width:auto;flex:0 1 220px}
+.lb{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--mut);margin:8px 0}
+.ck{display:flex;gap:8px;align-items:center;padding:5px 0;min-height:30px}.ck input,.t input[type=checkbox]{width:16px;height:16px;margin:0}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}legend{font-size:12px;font-weight:600;color:var(--mut);padding:0 4px}
+.media{max-height:190px;overflow-y:auto}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs button{flex:1 1 150px;min-height:42px;padding:9px 12px;border:0;border-bottom:3px solid transparent;background:none;font-weight:700;text-align:left}
+.tabs button[aria-selected=true]{border-bottom-color:var(--act);background:var(--sel)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}
+.pill{min-height:30px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600}.pill[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+.t{width:100%;border-collapse:collapse;min-width:760px}
+.t th,.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-weight:400}
+.t thead th{position:sticky;top:0;background:var(--soft);font-size:11px;font-weight:600;color:var(--mut)}
+.t tbody th{font-weight:600}.t .l{text-align:left}.t .wrap{white-space:normal;overflow-wrap:anywhere}
+.t tr.on{background:var(--sel)}.t tfoot td{font-weight:700;background:var(--soft);border-bottom:0}
+.sort{border:0;background:none;padding:0;font-size:11px;font-weight:600;color:var(--mut)}
+.lnk{border:0;background:none;padding:0;font-weight:600;color:var(--act);text-align:left;white-space:normal}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:var(--soft);color:var(--ink)}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.warn{background:var(--warnbg);color:var(--warn)}.chip.bad{background:var(--badbg);color:var(--bad)}
+.alert{padding:9px 12px;border-radius:8px;font-weight:600;margin:6px 0}.alert.bad{background:var(--badbg);color:var(--bad)}.alert.warn{background:var(--warnbg);color:var(--warn)}.alert.ok{background:var(--okbg);color:var(--ok)}.alert.info{background:var(--infobg);color:var(--info)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;background:var(--card);border-left:1px solid var(--line);box-shadow:-12px 0 30px rgba(0,0,0,.25);padding:14px;overflow-y:auto;z-index:5}
+.dh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.it{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;overflow-wrap:anywhere}.diff{margin-top:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.two{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.col{flex:2 1 420px;min-width:0}.sum{flex:1 1 240px;min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 12px}
+@media (max-width:720px){.side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;padding:8px}.logo{width:100%;padding:2px 6px 4px}.ng{display:none}.ni{width:auto;min-height:36px;padding:6px 10px}.mode{margin:0;display:flex;flex-wrap:wrap;gap:4px}.drawer{width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stats .card{padding:16px 18px}.stats strong{display:block;font-size:clamp(17px,2vw,26px);letter-spacing:-.04em;overflow-wrap:anywhere;margin-top:5px}.stats .card:first-child{background:#1844ad;color:white;border-color:#1844ad}.stats .card:first-child span{color:#e7efff}.banner.demo{position:sticky;top:0;z-index:4;text-align:center;padding:10px}.mode{border-top:1px solid #34415a;padding-top:10px}.logo{padding-block:14px}.top{margin-top:8px}footer{font-size:12px;color:var(--mut);margin-top:12px}.card{box-shadow:0 2px 6px #0f172a05}.drawer:before{content:"DEMONSTRAÇÃO · SEM GASTOS REAIS";color:var(--mut);font-size:11px;font-weight:bold;letter-spacing:.05em}
+@media(max-width:840px){.stats{grid-template-columns:1fr 1fr;gap:8px}.stats .card{padding:12px}.side{flex-direction:row;flex-wrap:wrap}.ni{width:auto}.ng{display:none}.mode{display:flex;flex-wrap:wrap;padding:0}.logo{width:100%}.top>*{max-width:100%}main{width:100%}.banner.demo{font-size:11px}.in{max-width:100%}fieldset{min-width:0}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:20px">Carregando o Campanhas Turbo.</p></div>
+<script>// Nucleo sem tela: calculos, validacoes e montagem de pedidos. Testado em Node (tests/core.test.js).
+(function (root) {
+  var ZERO_DEC = ['CLP', 'COP', 'CRC', 'HUF', 'IDR', 'ISK', 'JPY', 'KRW', 'PYG', 'TWD', 'VND'];
+  var DASH = '—';
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    var s = String(v).trim().replace(/[^\d,.\-]/g, '');
+    if (!s) return null;
+    if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : null;
+  }
+  // valor digitado -> menor unidade da moeda (centavos, ou unidade cheia nas moedas sem centavos)
+  function toMinor(v, currency) {
+    var n = num(v);
+    if (n == null || n <= 0) return null;
+    return ZERO_DEC.indexOf(currency) >= 0 ? Math.round(n) : Math.round(n * 100);
+  }
+  function fromMinor(c, currency) { return c == null ? null : (ZERO_DEC.indexOf(currency) >= 0 ? c : c / 100); }
+  function money(v, currency) {
+    if (v == null || !isFinite(v)) return DASH;
+    var dec = ZERO_DEC.indexOf(currency) >= 0 ? 0 : 2;
+    var s = Math.abs(v).toFixed(dec).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return (v < 0 ? '-' : '') + (currency === 'USD' ? 'US$ ' : currency === 'BRL' ? 'R$ ' : (currency || '') + ' ') + s;
+  }
+  function int(v) { return v == null || !isFinite(v) ? DASH : String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function pick(o, keys) { for (var i = 0; i < keys.length; i++) { var n = num(o[keys[i]]); if (n != null) return n; } return null; }
+  // metricas de uma linha: so o que a fonte mandou; ausente fica null e aparece como travessao
+  function metrics(ins) {
+    if (!ins || typeof ins !== 'object') return { spend: null, imp: null, clicks: null, results: null };
+    return { spend: pick(ins, ['spend', 'amountSpent']), imp: pick(ins, ['impressions']), clicks: pick(ins, ['linkClicks', 'inlineLinkClicks', 'clicks']), results: pick(ins, ['results', 'conversions']) };
+  }
+  function sum(list) {
+    var t = { spend: null, imp: null, clicks: null, results: null };
+    list.forEach(function (m) { Object.keys(t).forEach(function (k) { if (m[k] != null) t[k] = (t[k] || 0) + m[k]; }); });
+    return t;
+  }
+  // razoes sempre de numerador e denominador somados; denominador zero ou ausente = indisponivel
+  function ratios(m) {
+    function div(a, b, f) { return a == null || b == null || b === 0 ? null : a / b * (f || 1); }
+    return { cpm: div(m.spend, m.imp, 1000), ctr: div(m.clicks, m.imp, 100), cpc: div(m.spend, m.clicks), cpr: div(m.spend, m.results) };
+  }
+  function pct(v) { return v == null ? DASH : v.toFixed(2).replace('.', ',') + '%'; }
+  // matriz do Turbo Launch: paginas x URLs = campanhas; a mesma estrutura alimenta a previa e o envio
+  function launchPlan(p) {
+    var pages = p.pages || [], urls = p.urls || [], sets = Math.max(1, parseInt(p.sets, 10) || 1), cr = (p.creatives || []).length;
+    var combos = [];
+    pages.forEach(function (pg) { urls.forEach(function (u) { combos.push({ page: pg, url: u }); }); });
+    var campaigns = combos.length, adsets = campaigns * sets, ads = adsets * cr, b = num(p.budget) || 0;
+    var daily = p.budgetType === 'ABO' ? adsets * b : campaigns * b;
+    return { combos: combos, campaigns: campaigns, adsets: adsets, ads: ads, adsPerAdSet: cr, sets: sets, daily: daily, items: campaigns + adsets + ads };
+  }
+  // Budget Firewall: limites por campanha e por lote, conferidos antes de qualquer previa
+  function firewall(limits, o) {
+    var e = [], L = limits || {};
+    if (o.perCampaign != null && L.perCampaign && o.perCampaign > L.perCampaign) e.push('Orçamento de ' + o.perCampaign + ' por dia passa do limite por campanha (' + L.perCampaign + ').');
+    if (o.batchDaily != null && L.perBatch && o.batchDaily > L.perBatch) e.push('O lote soma ' + o.batchDaily + ' por dia e passa do limite por lote (' + L.perBatch + ').');
+    if (o.items != null && L.maxItems && o.items > L.maxItems) e.push('O lote tem ' + o.items + ' itens e passa do limite de ' + L.maxItems + '.');
+    return e;
+  }
+  var FIELDS = {
+    campaign: [['name', 'Nome', 'text'], ['dailyBudget', 'Orçamento por dia', 'money'], ['spendCap', 'Limite de gasto da campanha', 'money']],
+    adset: [['name', 'Nome', 'text'], ['dailyBudget', 'Orçamento por dia do conjunto (ABO)', 'money'], ['bidStrategy', 'Estratégia de lance', 'bid'], ['bidAmount', 'Lance ou meta de custo', 'money'], ['roasGoal', 'Piso de ROAS', 'number']],
+    ad: [['name', 'Nome', 'text'], ['headline', 'Título', 'text'], ['primaryText', 'Texto principal', 'area'], ['description', 'Descrição', 'text'], ['link', 'Link de destino', 'url'], ['displayLink', 'Link exibido', 'text'], ['urlTags', 'Parâmetros de URL (UTMs)', 'text'], ['callToAction', 'Botão', 'cta']]
+  };
+  var MONEY_KEY = { dailyBudget: 'dailyBudgetCents', spendCap: 'spendCapCents', bidAmount: 'bidAmountCents' };
+  // formulario do editor -> changes do create_bulk_edit; campo vazio nao entra (preserva o original)
+  function buildChanges(type, form, currency) {
+    var ch = {}, err = [];
+    (FIELDS[type] || []).forEach(function (f) {
+      var k = f[0], v = form[k];
+      if (v == null || String(v).trim() === '') return;
+      v = String(v).trim();
+      if (f[2] === 'money') { var c = toMinor(v, currency); if (c == null) err.push(f[1] + ': valor inválido.'); else ch[MONEY_KEY[k]] = c; }
+      else if (f[2] === 'number') { var n = num(v); if (n == null || n <= 0) err.push(f[1] + ': valor inválido.'); else ch[k] = n; }
+      else if (f[2] === 'url') { if (!/^https?:\/\/\S+$/.test(v)) err.push(f[1] + ': use um endereço começando por http ou https.'); else ch[k] = v; }
+      else ch[k] = v;
+    });
+    if (ch.bidStrategy === 'LOWEST_COST_WITH_MIN_ROAS' && ch.roasGoal == null) err.push('Meta de ROAS exige o piso de ROAS.');
+    if ((ch.bidStrategy === 'COST_CAP' || ch.bidStrategy === 'LOWEST_COST_WITH_BID_CAP') && ch.bidAmountCents == null) err.push('Essa estratégia exige o valor do lance.');
+    if (ch.roasGoal != null && ch.bidStrategy !== 'LOWEST_COST_WITH_MIN_ROAS') err.push('Piso de ROAS só vale com a estratégia Meta de ROAS.');
+    return { changes: ch, errors: err, empty: !Object.keys(ch).length };
+  }
+  // ABO: orcamento de conjunto so vale em conjunto que tem orcamento proprio
+  function eligibleForSetBudget(rows) { return rows.filter(function (r) { return r.dailyBudget != null || r.lifetimeBudget != null; }); }
+  function uuid() { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }); }
+  root.CT = { num: num, toMinor: toMinor, fromMinor: fromMinor, money: money, int: int, metrics: metrics, sum: sum, ratios: ratios, pct: pct, launchPlan: launchPlan, firewall: firewall, FIELDS: FIELDS, buildChanges: buildChanges, eligibleForSetBudget: eligibleForSetBudget, uuid: uuid, DASH: DASH, ZERO_DEC: ZERO_DEC };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>(function(root){var I="Demo";root.CT_STATUS=[
+    ['Base', 'Navegação agrupada e design system (claro e escuro)', I, 'Simulação local com dados fictícios.'],
+    ['Base', 'Ambiente exclusivo de demonstração', I, 'Simulação local com dados fictícios.'],
+    ['Base', 'Seletor de conta e de período com métricas simuladas', I, 'Simulação local com dados fictícios.'],
+    ['Base', 'Sincronização com horário, leitura local', I, 'Simulação local com dados fictícios.'],
+    ['Campaign Manager', 'Três níveis com filtro hierárquico, busca, ordenação e seleção', I, 'Simulação local com dados fictícios.'],
+    ['Campaign Manager', 'Métricas por nível, sem rateio e com travessão quando indisponível', I, 'Simulação local com dados fictícios.'],
+    ['Campaign Manager', 'Pausar em massa com prévia e confirmação', I, 'Simulação local com dados fictícios.'],
+    ['Campaign Manager', 'Ativar com confirmação separada', I, 'Simulação local com dados fictícios.'],
+    ['Campaign Manager', 'Editor por nível (nome, orçamento, lance, textos, links, UTMs, botão)', I, 'Simulação local com dados fictícios.'],
+    ['Campaign Manager', 'Orçamento de conjunto respeitando CBO e ABO', I, 'Simulação local com dados fictícios.'],
+    ['Campaign Manager', 'Smart Clone: cópia idêntica nos três níveis', I, 'Simulação local com dados fictícios.'],
+    ['Turbo Launch', 'Criação a partir de modelo (fila anterior) com matriz páginas x URLs', I, 'Simulação local com dados fictícios.'],
+    ['Turbo Launch', 'Preflight Check antes da prévia', I, 'Simulação local com dados fictícios.'],
+    ['Turbo Launch', 'Confirmação separada da revisão; tudo nasce pausado', I, 'Simulação local com dados fictícios.'],
+    ['Fila e recuperação', 'Filas de criação com progresso e itens', I, 'Simulação local com dados fictícios.'],
+    ['Ativos', 'Contas de anúncio, páginas e biblioteca de mídia', I, 'Simulação local com dados fictícios.'],
+    ['Ativos', 'Reprovados e em análise', I, 'Simulação local com dados fictícios.'],
+    ['Turbo Guard', 'Budget Firewall (limite por campanha, por lote e de itens)', I, "Limites conferidos localmente."],
+    ['Turbo Guard', 'Auditoria de cada operação (antes, depois, códigos, horário)', I, "Histórico local das últimas 200 operações."],
+];})(window);
+</script>
+<script>(function (root) {
+  var CT = root.CT, seq = 900;
+  function id() { return 'DEMO' + (seq++); }
+  var ACC = { id: 'demo-account', facebookAdAccountId: 'act_DEMO', name: 'Conta demo', currency: 'USD', timezone: 'America/Sao_Paulo', accountStatus: 'ACTIVE', businessName: 'BM demo', disponivelParaCriar: true, hasPaymentMethod: true };
+  var db = { c: [], s: [], a: [], bulks: [], tokens: {}, drafts: {} };
+  function ins(sp, im, ck, rs) { return sp == null ? null : { spend: sp, impressions: im, clicks: ck, results: rs }; }
+  function camp(name, budget, on, m) {
+    var c = { id: id(), name: name, status: on ? 'ACTIVE' : 'PAUSED', effectiveStatus: on ? 'ACTIVE' : 'PAUSED', objective: 'OUTCOME_SALES', dailyBudget: budget, lifetimeBudget: null, bidStrategy: 'LOWEST_COST_WITHOUT_CAP', insights: m ? ins(m[0], m[1], m[2], m[3]) : null, currency: 'USD', createdTime: '2026-12-10T10:00:00-0300' };
+    db.c.push(c);
+    var s = { id: id(), name: 'c1', status: 'ACTIVE', effectiveStatus: on ? 'ACTIVE' : 'CAMPAIGN_PAUSED', campaignId: c.id, dailyBudget: null, lifetimeBudget: null, bidAmount: null, insights: c.insights, currency: 'USD' };
+    db.s.push(s);
+    [0.5, 0.3, 0.2].forEach(function (w, i) {
+      db.a.push({ id: id(), name: 'ads' + (i + 1), status: 'ACTIVE', effectiveStatus: on ? (i === 2 ? 'PENDING_REVIEW' : 'ACTIVE') : 'CAMPAIGN_PAUSED', adSetId: s.id, campaignId: c.id, creative: { id: id(), name: 'criativo demo ' + (i + 1) }, insights: m ? ins(+(m[0] * w).toFixed(2), Math.round(m[1] * w), Math.round(m[2] * w), Math.round(m[3] * w)) : null, currency: 'USD' });
+    });
+  }
+  camp('Mobilidade • Guia de carros', 6, true, [64.9, 19840, 702, 96]);
+  camp('Finanças • Benefícios', 6, true, [22.1, 7480, 251, 38]);
+  camp('Bem-estar • Hábitos', 1.04, false, null);
+  // um conjunto ABO, para testar a edicao de orcamento por conjunto
+  db.s.push({ id: id(), name: 'c2 ABO', status: 'ACTIVE', effectiveStatus: 'ACTIVE', campaignId: db.c[0].id, dailyBudget: 3, lifetimeBudget: null, bidAmount: null, insights: null, currency: 'USD' });
+  db.bulks.push({ id: 'demo-bulk-1', name: 'Mobilidade • Guia de carros', description: '1 campanha(s) × 1 conjunto(s) × 3 anúncio(s)', status: 'COMPLETED', totalItems: 5, successItems: 5, failedItems: 0, progress: 100, createdAt: '2026-12-10T13:00:00.000Z' });
+  db.a[5].effectiveStatus='DISAPPROVED';
+  function queueItems(c,sets,ads){
+    return [c].concat(sets,ads).map(function(x){return {itemType:x.adSetId?'Anúncio':x.campaignId?'Conjunto':'Campanha',status:'Concluído',facebookId:x.id,config:{name:x.name}};});
+  }
+  db.bulks[0].items=queueItems(db.c[0],[db.s[0]],db.a.slice(0,3));
+  function sample(rows,q){
+    var f=({today:0.12,yesterday:0.16,last_7d:1,last_14d:1.86,last_30d:4.12,this_month:2.3,last_month:4.32,maximum:9.5})[q.datePreset] || 1;
+    return rows.filter(function(r){return !q.effectiveStatus || q.effectiveStatus.includes(r.effectiveStatus);}).map(function(r){
+      var m=r.insights;
+      return Object.assign({},r,{insights:m?ins(+(m.spend*f).toFixed(2),Math.round(m.impressions*f),Math.round(m.clicks*f),Math.round(m.results*f)):null});
+    });
+  }
+  db.a.forEach(function(a){a.review=a.effectiveStatus==='DISAPPROVED'||a.effectiveStatus==='PENDING_REVIEW'?a.effectiveStatus:null;});
+  function sync(){
+    var paused=new Set(db.c.filter(x=>x.status==='PAUSED').map(x=>x.id));
+    var off=new Set(db.s.filter(x=>x.status==='PAUSED').map(x=>x.id));
+    db.s.forEach(x=>x.effectiveStatus=paused.has(x.campaignId)?'CAMPAIGN_PAUSED':x.status);
+    db.a.forEach(x=>x.effectiveStatus=paused.has(x.campaignId)?'CAMPAIGN_PAUSED':off.has(x.adSetId)?'ADSET_PAUSED':x.status==='PAUSED'?'PAUSED':x.review||x.status);
+  }
+  function copySet(from,to,campaignId){
+    db.a.filter(x=>x.adSetId===from).forEach(x=>db.a.push({...x,id:id(),campaignId,adSetId:to,insights:null}));
+  }
+  var LIST = { campaign: 'c', adset: 's', ad: 'a' };
+  function ok(data) { return Promise.resolve({ requestId: 'demo', data: data }); }
+  function token(req) { var t = 'demo-token-' + id(); db.tokens[t] = JSON.stringify(req); return t; }
+  function same(t, req) { var r = Object.assign({}, req); delete r.confirmToken; return db.tokens[t] === JSON.stringify(r); }
+  var tools = {
+    list_ad_accounts: function () { return ok([ACC]); },
+    list_campaigns: function (q) { return ok({ items: sample(db.c,q), total: db.c.length, hasMore: false, structureFetchedAt: new Date().toISOString() }); },
+    list_adsets: function (q) { var l = db.s.filter(function (x) { return !q.campaignIds || q.campaignIds.indexOf(x.campaignId) >= 0; }); return ok({ items: sample(l,q), total: l.length, hasMore: false, structureFetchedAt: new Date().toISOString() }); },
+    list_ads: function (q) { var l = db.a.filter(function (x) { return !q.campaignIds || q.campaignIds.indexOf(x.campaignId) >= 0; }); return ok({ items: sample(l,q), total: l.length, hasMore: false, structureFetchedAt: new Date().toISOString() }); },
+    list_pages: function () { return ok([{ id: 'demo-page-1', facebookPageId: '1001', name: 'Página demo A' }, { id: 'demo-page-2', facebookPageId: '1002', name: 'Página demo B' }, { id: 'demo-page-3', facebookPageId: '1003', name: 'Página demo C' }]); },
+    list_media: function () { return ok({ items: [1, 2, 3, 4, 5].map(function (i) { return { id: 'demo-media-' + i, filename: 'demo-criativo-' + i + '.png', mediaType: 'IMAGE', status: 'READY', aspectRatio: '1:1', tags: ['demo'] }; }), meta: { total: 5, page: 1, limit: 100, hasNextPage: false } }); },
+    list_bulk_campaigns: function () { return ok({ items: db.bulks.slice(), total: db.bulks.length }); },
+    get_bulk_progress: function (q) { var b = db.bulks.filter(function (x) { return x.id === q.bulkUploadId; })[0]; return ok(Object.assign({ items: (b && b.items) || [] }, b)); },
+    get_reuse_config: function (q) { var b=db.bulks.find(function(x){return x.id===q.bulkUploadId;}); if(b && b.config)return ok({config:b.config}); return ok({ id: 'demo-bulk-1', name: 'Mobilidade • Guia de carros', config: { mode: 'CBO', budgetType: 'CBO', name: 'Mobilidade • Guia de carros', pageId: '1001', pageIds: ['1001'], adAccountIds: [ACC.id], campaignBudget: 6, websiteUrl: 'https://example.invalid/guia', headline: 'Título demo', primaryText: 'Texto demo', description: 'Descrição demo', objective: 'OUTCOME_SALES', creativeLevel: 'AD', adSetCount: 1, adsPerAdSet: 3, campaignCount: 1, selectedCreatives: [1,2,3].map(function(i){return {mediaId:'demo-media-'+i};}), status: 'PAUSED' } }); },
+    validate_bulk_draft: function (q) { var e = []; if (!q.config.websiteUrl) e.push('Link de destino ausente.'); return ok({ valid: !e.length, errors: e, warnings: [] }); },
+    save_bulk_draft: function (q) { var d = 'demo-draft-' + id(); db.drafts[d] = q; return ok({ draftId: d }); },
+    submit_bulk_draft: function (q) {
+      var d = db.drafts[q.draftId], c = d.config, n = 1 + c.adSetCount + c.adSetCount * c.adsPerAdSet;
+      if (!q.confirmToken) return Promise.resolve({ needsConfirmation: true, preview: { draftId: q.draftId, totalItems: n, budget: { mode: c.budgetType, campaignBudget: c.campaignBudget }, quota: { adsToCreate: c.adSetCount * c.adsPerAdSet, extraCost: 0 }, statusForcado: 'PAUSED' }, confirmToken: token({ draftId: q.draftId, idempotencyKey: q.idempotencyKey }) });
+      if (!same(q.confirmToken, { draftId: q.draftId, idempotencyKey: q.idempotencyKey })) return Promise.reject({ code: 'tool_error', message: 'Token de confirmação não confere com o pedido.' });
+      var before=db.c.length, si=db.s.length, ai=db.a.length;
+      camp(c.name,c.campaignBudget,false,null);
+      var parent=db.c.pop(), set=db.s.pop(), ad=db.a.splice(ai)[0];
+      db.c.unshift(parent);
+      for(var j=0;j<c.adSetCount;j++){
+        var sid=id();
+        db.s.push(Object.assign({},set,{id:sid,name:c.name+' • Conjunto '+(j+1)}));
+        c.selectedCreatives.forEach(function(m){
+          db.a.push(Object.assign({},ad,{id:id(),adSetId:sid,name:m.name,creative:{id:id(),name:m.name},link:c.websiteUrl,headline:c.headline,primaryText:c.primaryText,description:c.description}));
+        });
+      }
+      var b = { id: 'demo-bulk-' + id(), name: c.name, description: 'criação demo', status: 'COMPLETED', totalItems: n, successItems: n, failedItems: 0, progress: 100, createdAt: new Date().toISOString() };
+      b.config=c; b.items=queueItems(parent,db.s.slice(si),db.a.slice(ai));
+      db.bulks.unshift(b);
+      return ok({ bulkUploadId: b.id, totalItems: n, status: 'PAUSED', created: db.c.length - before });
+    },
+    create_bulk_edit: function (q) {
+      var list = db[LIST[q.entityType]], items = list.filter(function (x) { return q.entityIds.indexOf(x.id) >= 0; });
+      if (!q.confirmToken) return Promise.resolve({ needsConfirmation: true, preview: { preview: true, entityType: q.entityType, requestedCount: q.entityIds.length, willEditCount: items.length, changes: q.changes, items: items.map(function (x) { return { id: x.id, name: x.name, current: { name: x.name, status: x.status, dailyBudgetCents: x.dailyBudget == null ? null : Math.round(x.dailyBudget * 100) }, next: q.changes }; }), warnings: [] }, confirmToken: token({ e: q.entityIds, c: q.changes, k: q.idempotencyKey }) });
+      if (!same(q.confirmToken, { e: q.entityIds, c: q.changes, k: q.idempotencyKey })) return Promise.reject({ code: 'tool_error', message: 'Token de confirmação não confere com o pedido.' });
+      items.forEach(function (x) { var ch = q.changes; if (ch.name) x.name = ch.name; if (ch.status) { x.status = ch.status; x.effectiveStatus = ch.status; } Object.entries(ch).forEach(([k,v])=>{if(k.endsWith('Cents'))x[k.slice(0,-5)]=v/100;else x[k]=v;}); });
+      sync();
+      return ok({ bulkEditId: 'demo-edit-' + id(), status: 'COMPLETED', total: items.length });
+    },
+    create_bulk_duplicate: function (q) {
+      var list = db[LIST[q.entityType]], items = list.filter(function (x) { return q.entityIds.indexOf(x.id) >= 0; });
+      if (!q.confirmToken) return Promise.resolve({ needsConfirmation: true, preview: { preview: true, entityType: q.entityType, sources: items.map(function (x) { return { id: x.id, name: x.name, status: x.status }; }), copiesPerItem: q.copiesPerItem, totalCopies: items.length * q.copiesPerItem, copiesStatus: 'PAUSED', quota: { extraCostUsd: 0 } }, confirmToken: token({ e: q.entityIds, n: q.copiesPerItem, k: q.idempotencyKey }) });
+      if (!same(q.confirmToken, { e: q.entityIds, n: q.copiesPerItem, k: q.idempotencyKey })) return Promise.reject({ code: 'tool_error', message: 'Token de confirmação não confere com o pedido.' });
+      items.forEach(function (x) { for (var k = 0; k < q.copiesPerItem; k++) { var c = JSON.parse(JSON.stringify(x)); c.id = id(); c.name = x.name + ' - Cópia'; c.status = 'PAUSED'; c.effectiveStatus = 'PAUSED'; c.insights = null; list.push(c);
+        if(q.deepCopy && q.entityType==='campaign')db.s.filter(s=>s.campaignId===x.id).forEach(s=>{
+          var sid=id(); db.s.push({...s,id:sid,campaignId:c.id,insights:null}); copySet(s.id,sid,c.id);
+        });
+        if(q.deepCopy && q.entityType==='adset')copySet(x.id,c.id,x.campaignId);
+      } }); sync();
+      return ok({ bulkDuplicateId: 'demo-dup-' + id(), status: 'COMPLETED', totalCopies: items.length * q.copiesPerItem });
+    }
+  };
+  root.CT_DEMO = { call: function (tool, input) { var f = tools[tool]; if (!f) return Promise.reject({ code: 'bad_request', message: 'Ferramenta sem versão demo: ' + tool }); try { return f(input || {}); } catch (e) { return Promise.reject({ code: 'tool_error', message: String(e && e.message || e) }); } }, db: db };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>// Campanhas Turbo: tela e fluxo. Toda escrita segue o mesmo caminho: formulario -> previa do simulador -> confirmacao -> resultado -> auditoria.
+(function () {
+  var CT = window.CT, DASH = CT.DASH;
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  var LEVELS = ['campaign', 'adset', 'ad'], LV = { campaign: ['Campanhas', 'campanha', 'campanhas'], adset: ['Conjuntos', 'conjunto', 'conjuntos'], ad: ['Anúncios', 'anúncio', 'anúncios'] };
+  var ST = { ACTIVE: 'Ativa', PAUSED: 'Pausada', CAMPAIGN_PAUSED: 'Campanha pausada', ADSET_PAUSED: 'Conjunto pausado', IN_PROCESS: 'Em processamento', PENDING_REVIEW: 'Em análise', DISAPPROVED: 'Reprovado', WITH_ISSUES: 'Com problemas', PREAPPROVED: 'Pré-aprovado', PENDING_BILLING_INFO: 'Falta pagamento', ARCHIVED: 'Arquivada', DELETED: 'Apagada' };
+  var TONE = { ACTIVE: 'ok', DISAPPROVED: 'bad', WITH_ISSUES: 'bad', PENDING_REVIEW: 'warn', IN_PROCESS: 'warn', PENDING_BILLING_INFO: 'bad' };
+  var PERIODS = [['today', 'Hoje'], ['yesterday', 'Ontem'], ['last_7d', 'Últimos 7 dias'], ['last_14d', 'Últimos 14 dias'], ['last_30d', 'Últimos 30 dias'], ['this_month', 'Este mês'], ['last_month', 'Mês passado'], ['maximum', 'Todo o período']];
+  var BIDS = [['LOWEST_COST_WITHOUT_CAP', 'Volume mais alto'], ['COST_CAP', 'Meta de custo por resultado'], ['LOWEST_COST_WITH_BID_CAP', 'Limite de lance'], ['LOWEST_COST_WITH_MIN_ROAS', 'Meta de ROAS']];
+  var CTAS = [['LEARN_MORE', 'Saiba mais'], ['SHOP_NOW', 'Comprar agora'], ['SIGN_UP', 'Cadastre-se'], ['DOWNLOAD', 'Baixar'], ['CONTACT_US', 'Fale conosco'], ['GET_OFFER', 'Obter oferta'], ['SUBSCRIBE', 'Assinar'], ['WATCH_MORE', 'Assistir mais']];
+  var NAV = [['Operação', [['camp', 'Campanhas'], ['launch', 'Turbo Launch'], ['fila', 'Fila e histórico']]], ['Ativos', [['ativos', 'Contas, páginas e mídia'], ['reprov', 'Reprovações']]], ['Sistema', [['guard', 'Turbo Guard'], ['status', 'Recursos da demonstração']]]];
+  var S = { mode: 'demo', theme: '', period: 'last_7d', limits: { perCampaign: 20, perBatch: 100, maxItems: 200 }, log: [],
+    view: 'camp', level: 'campaign', accounts: [], account: null, rows: { campaign: [], adset: [], ad: [] }, loaded: {}, sync: {}, sel: { campaign: {}, adset: {}, ad: {} },
+    q: '', filter: 'all', sort: { k: '', dir: -1 }, busy: '', err: '', op: null, bulks: null, bulkOpen: null, assets: null, reprov: null,
+    L: { model: '', cfg: null, name: '', budget: '', sets: '1', urls: '', pages: {}, media: {}, headline: '', primaryText: '', description: '', pagesList: null, mediaList: null } };
+
+  function demoMessage(e) { return String(e && e.message || 'Falha na simulação.'); }
+  function api(tool, input) { return window.CT_DEMO.call(tool,input); }
+  function dataOf(p) { return p && p.data !== undefined ? p.data : p; }
+  function arr(d) { return Array.isArray(d) ? d : (d && Array.isArray(d.items)) ? d.items : []; }
+  function logAdd(e) { e.at = new Date().toISOString(); e.mode = S.mode; S.log.unshift(e); S.log = S.log.slice(0, 200);  }
+
+  // ---------- leitura ----------
+  function run(label, fn) {
+    S.busy = label; S.err = ''; render();
+    return fn().then(function () { S.busy = ''; render(); }, function (e) { S.busy = ''; S.err = demoMessage(e); render(); });
+  }
+  function loadAccounts() {
+    return api('list_ad_accounts', {}).then(function (p) {
+      S.accounts = arr(dataOf(p)); var keep = S.account && S.accounts.filter(function (a) { return a.id === S.account.id; })[0];
+      S.account = keep || S.accounts[0] || null;
+    });
+  }
+  function pages(tool, base) {
+    var out = [], meta = null;
+    function next(cursor, n) {
+      var q = Object.assign({}, base); if (cursor) { q.cursor = cursor; delete q.fresh; }
+      return api(tool, q).then(function (p) { var d = dataOf(p) || {}; out = out.concat(arr(d)); meta = meta || d; return d.hasMore && d.nextCursor && n < 5 ? next(d.nextCursor, n + 1) : null; });
+    }
+    return next(null, 0).then(function () { return { items: out, meta: meta || {} }; });
+  }
+  function loadLevel(level, fresh) {
+    if (!S.account) return Promise.resolve();
+    var base = { adAccountId: S.account.id, datePreset: S.period, limit: 200 };
+    if (fresh) base.fresh = true;
+    var done = function (r) { S.rows[level] = r.items; S.loaded[level] = true; S.sync[level] = { at: Date.now(), fetched: r.meta.structureFetchedAt, note: r.meta.metaRefusedNowNote || '' }; };
+    if (level === 'campaign') return pages('list_campaigns', base).then(done);
+    var need = S.loaded.campaign ? Promise.resolve() : loadLevel('campaign');
+    return need.then(function () {
+      var ids = Object.keys(S.sel.campaign); if (!ids.length) ids = S.rows.campaign.map(function (c) { return c.id; });
+      if (!ids.length) { done({ items: [], meta: {} }); return; }
+      var chunks = [], all = [], meta = {}; for (var i = 0; i < ids.length; i += 50) chunks.push(ids.slice(i, i + 50));
+      return chunks.reduce(function (pr, ch) { return pr.then(function () { return pages(level === 'adset' ? 'list_adsets' : 'list_ads', Object.assign({ campaignIds: ch }, base)).then(function (r) { all = all.concat(r.items); meta = r.meta; }); }); }, Promise.resolve()).then(function () { done({ items: all, meta: meta }); });
+    });
+  }
+  function refreshAll(fresh) { S.loaded = {}; return run('Lendo ' + LV[S.level][2] + ' no simulador', function () { return (S.accounts.length ? Promise.resolve() : loadAccounts()).then(function () { return loadLevel(S.level, fresh); }); }); }
+  function boot() { S.rows = { campaign: [], adset: [], ad: [] }; S.loaded = {}; S.sel = { campaign: {}, adset: {}, ad: {} }; S.accounts = []; S.account = null; S.bulks = S.assets = S.reprov = null; S.op = null; S.L.cfg = null; S.L.pagesList = S.L.mediaList = null; refreshAll(false); }
+
+  // ---------- campanhas ----------
+  function campName(id) { var c = S.rows.campaign.filter(function (x) { return x.id === id; })[0]; return c ? c.name : id; }
+  function viewRows() {
+    var q = S.q.trim().toLowerCase(), cur = S.account ? S.account.currency : 'USD';
+    var rows = S.rows[S.level].map(function (r) {
+      var m = CT.metrics(r.insights), ra = CT.ratios(m);
+      return { r: r, id: r.id, name: r.name, sub: S.level === 'campaign' ? r.id : campName(r.campaignId), status: r.status, eff: r.effectiveStatus || r.status, budget: r.dailyBudget, m: m, ra: ra, cur: r.currency || cur };
+    }).filter(function (x) {
+      if (q && (x.name + ' ' + x.id + ' ' + x.sub).toLowerCase().indexOf(q) < 0) return false;
+      if (S.filter === 'on') return x.eff === 'ACTIVE'; if (S.filter === 'off') return x.eff !== 'ACTIVE';
+      if (S.filter === 'issue') return /DISAPPROVED|WITH_ISSUES|PENDING/.test(x.eff);
+      return true;
+    });
+    var k = S.sort.k;
+    if (k) rows.sort(function (a, b) { var va = k === 'name' ? a.name : k === 'budget' ? a.budget : (a.m[k] != null ? a.m[k] : a.ra[k]), vb = k === 'name' ? b.name : k === 'budget' ? b.budget : (b.m[k] != null ? b.m[k] : b.ra[k]); if (va == null) return 1; if (vb == null) return -1; return (va > vb ? 1 : va < vb ? -1 : 0) * S.sort.dir; });
+    return rows;
+  }
+  function selected() { var s = S.sel[S.level]; return S.rows[S.level].filter(function (r) { return s[r.id]; }); }
+  function chip(code) { return '<span class="chip ' + (TONE[code] || '') + '">' + esc(ST[code] || code || DASH) + '</span>'; }
+  function th(k, label, cls) { var on = S.sort.k === k; return '<th scope="col" class="' + (cls || '') + '"><button type="button" class="sort" data-act="sort" data-k="' + k + '" aria-label="Ordenar por ' + esc(label) + '">' + esc(label) + (on ? (S.sort.dir > 0 ? ' ↑' : ' ↓') : '') + '</button></th>'; }
+  function syncLine() {
+    var s = S.sync[S.level]; if (!s) return 'Ainda não lido.';
+    var t = new Date(s.at), f = s.fetched ? new Date(s.fetched) : null, hm = function (d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
+    return 'Consultado às ' + hm(t) + (f && !isNaN(f) ? '. Simulação atualizada às ' + hm(f) + '.' : '.') + (s.note ? ' Atenção: ' + s.note : '');
+  }
+  function vCamp() {
+    var rows = viewRows(), cur = S.account ? S.account.currency : 'USD', sel = S.sel[S.level], n = selected().length, tot = CT.sum(rows.map(function (x) { return x.m; })), tr = CT.ratios(tot);
+    var bsum = S.level === 'campaign' ? rows.reduce(function (a, x) { return x.budget != null ? (a || 0) + x.budget : a; }, null) : null;
+    var h = '<div class="tabs" role="tablist">' + LEVELS.map(function (l) { return '<button type="button" role="tab" aria-selected="' + (S.level === l) + '" data-act="level" data-l="' + l + '">' + LV[l][0] + ' <span class="mut">' + (S.loaded[l] ? S.rows[l].length : '') + '</span></button>'; }).join('') + '</div>';
+    h += '<div class="bar"><button class="b" data-act="edit"' + (n ? '' : ' disabled') + '>Editar</button><button class="b" data-act="dup"' + (n ? '' : ' disabled') + '>Duplicar</button><button class="b" data-act="pause"' + (n ? '' : ' disabled') + '>Pausar</button><button class="b" data-act="activate"' + (n ? '' : ' disabled') + '>Ativar</button>' +
+      '<span class="mut">' + (n ? n + ' ' + LV[S.level][n === 1 ? 1 : 2] + ' na seleção' : 'Selecione linhas para agir') + '</span>' + (n ? '<button class="b" data-act="clear">Limpar</button>' : '') + '<span class="grow"></span>' +
+      [['all', 'Todas'], ['on', 'Ativas'], ['off', 'Paradas'], ['issue', 'Com pendência']].map(function (f) { return '<button type="button" class="pill" aria-pressed="' + (S.filter === f[0]) + '" data-act="filter" data-f="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>';
+    var selCamps = Object.keys(S.sel.campaign).length;
+    if (S.level !== 'campaign' && selCamps) h += '<p class="note">Mostrando só o que pertence às ' + selCamps + ' campanhas selecionadas.</p>';
+    h += '<div class="scroll"><table class="t"><thead><tr><th scope="col" class="l"><input type="checkbox" data-act="all" aria-label="Selecionar todas as linhas"' + (rows.length && rows.every(function (x) { return sel[x.id]; }) ? ' checked' : '') + '></th>' +
+      th('name', LV[S.level][0].replace(/s$/, ''), 'l') + '<th scope="col" class="l">Configurado</th><th scope="col" class="l">Veiculação</th>' + th('budget', 'Orçamento/dia') + th('spend', 'Gasto') + th('imp', 'Impressões') + th('cpm', 'CPM') + th('ctr', 'CTR') + th('cpc', 'CPC') + th('results', 'Resultados') + th('cpr', 'Custo/res.') + '</tr></thead><tbody>';
+    if (!rows.length) h += '<tr><td class="l" colspan="12">' + (S.busy ? 'Carregando.' : S.loaded[S.level] ? 'Nenhum item com esse filtro.' : 'Nada carregado ainda.') + '</td></tr>';
+    rows.forEach(function (x) {
+      h += '<tr class="' + (sel[x.id] ? 'on' : '') + '"><td class="l"><input type="checkbox" data-act="pick" data-id="' + esc(x.id) + '" aria-label="Selecionar ' + esc(x.name) + '"' + (sel[x.id] ? ' checked' : '') + '></td>' +
+        '<th scope="row" class="l"><button type="button" class="lnk" data-act="edit1" data-id="' + esc(x.id) + '">' + esc(x.name) + '</button><div class="mut small">' + esc(x.sub) + '</div></th>' +
+        '<td class="l">' + chip(x.status) + '</td><td class="l">' + chip(x.eff) + '</td>' +
+        '<td>' + (x.budget != null ? CT.money(x.budget, x.cur) : (S.level === 'campaign' ? DASH : 'na campanha')) + '</td><td>' + CT.money(x.m.spend, x.cur) + '</td><td>' + CT.int(x.m.imp) + '</td><td>' + CT.money(x.ra.cpm, x.cur) + '</td><td>' + CT.pct(x.ra.ctr) + '</td><td>' + CT.money(x.ra.cpc, x.cur) + '</td><td>' + CT.int(x.m.results) + '</td><td>' + CT.money(x.ra.cpr, x.cur) + '</td></tr>';
+    });
+    h += '</tbody><tfoot><tr><td class="l"></td><td class="l">Total de ' + rows.length + ' ' + LV[S.level][2] + '</td><td class="l"></td><td class="l"></td><td>' + CT.money(bsum, cur) + '</td><td>' + CT.money(tot.spend, cur) + '</td><td>' + CT.int(tot.imp) + '</td><td>' + CT.money(tr.cpm, cur) + '</td><td>' + CT.pct(tr.ctr) + '</td><td>' + CT.money(tr.cpc, cur) + '</td><td>' + CT.int(tot.results) + '</td><td>' + CT.money(tr.cpr, cur) + '</td></tr></tfoot></table></div>';
+    var cards = [['Investimento',CT.money(tot.spend,cur)],['Impressões',CT.int(tot.imp)],['Resultados',CT.int(tot.results)],['Custo por resultado',CT.money(tr.cpr,cur)]];
+    return '<div class="stats">' + cards.map(function(c){return '<div class="card"><span class="mut">'+c[0]+'</span><strong>'+c[1]+'</strong></div>';}).join('')+'</div><section class="card">' + h + '</section><p class="mut small">' + esc(syncLine()) + ' Os indicadores seguem os filtros. Um travessão indica dado indisponível.</p>';
+  }
+
+  // ---------- operacoes de escrita ----------
+  function field(f, v) {
+    var k = f[0], t = f[2], a = ' data-f="' + k + '" ';
+    if (t === 'area') return '<label class="lb">' + f[1] + '<textarea class="in" rows="3"' + a + 'placeholder="Manter como está">' + esc(v) + '</textarea></label>';
+    if (t === 'bid' || t === 'cta') return '<label class="lb">' + f[1] + '<select class="in"' + a + '><option value="">Manter como está</option>' + (t === 'bid' ? BIDS : CTAS).map(function (o) { return '<option value="' + o[0] + '"' + (v === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>';
+    return '<label class="lb">' + f[1] + (t === 'money' ? ' (' + esc(S.account.currency) + ')' : '') + '<input class="in" type="text"' + a + 'value="' + esc(v) + '" placeholder="Manter como está"' + (t === 'money' || t === 'number' ? ' inputmode="decimal"' : '') + '></label>';
+  }
+  function openOp(kind, items) {
+    if (!items.length || !S.account) return;
+    var type = S.level, one = items.length === 1, form = {};
+    if (kind === 'edit' && one) form.name = items[0].name;
+    S.op = { kind: kind, type: type, items: items, form: form, stage: 'form', errs: [], copies: '1', deep: true, ack: false, base: Object.assign({}, form) };
+    if (kind === 'pause' || kind === 'activate') { S.op.changes = { status: kind === 'pause' ? 'PAUSED' : 'ACTIVE' }; preview(); }
+    render();
+  }
+  function opRequest() {
+    var o = S.op, ids = o.items.map(function (x) { return x.id; });
+    if (o.kind === 'dup') { var q = { adAccountId: S.account.id, entityType: o.type, entityIds: ids, copiesPerItem: Math.max(1, Math.min(99, parseInt(o.copies, 10) || 1)), idempotencyKey: o.key }; if (o.type !== 'ad') q.deepCopy = !!o.deep; return ['create_bulk_duplicate', q]; }
+    return ['create_bulk_edit', { adAccountId: S.account.id, entityType: o.type, entityIds: ids, changes: o.changes, idempotencyKey: o.key }];
+  }
+  function preview() {
+    var o = S.op; o.errs = []; o.key = CT.uuid();
+    if (o.kind === 'edit') {
+      var f = {}; Object.keys(o.form).forEach(function (k) { if (o.form[k] !== o.base[k]) f[k] = o.form[k]; });
+      var b = CT.buildChanges(o.type, f, S.account.currency);
+      if (b.empty) b.errors.push('Nenhum campo foi alterado.');
+      o.note = '';
+      if (o.type === 'adset' && b.changes.dailyBudgetCents != null) {
+        var el = CT.eligibleForSetBudget(o.items);
+        if (!el.length) b.errors.push('Nenhum conjunto selecionado tem orçamento próprio. Em CBO o orçamento muda na campanha.');
+        else if (el.length < o.items.length) { o.note = (o.items.length - el.length) + ' conjuntos sem orçamento próprio ficaram fora do pedido.'; o.items = el; }
+      }
+      var per = b.changes.dailyBudgetCents != null ? CT.fromMinor(b.changes.dailyBudgetCents, S.account.currency) : null;
+      if (per != null) b.errors = b.errors.concat(CT.firewall(S.limits, { perCampaign: per, batchDaily: per * o.items.length }));
+      if (b.errors.length) { o.errs = b.errors; render(); return; }
+      o.changes = b.changes;
+    }
+    if (o.kind === 'dup') { var n = (parseInt(o.copies, 10) || 1) * o.items.length, fe = CT.firewall(S.limits, { items: n }); if (fe.length) { o.errs = fe; render(); return; } }
+    var rq = opRequest(); o.stage = 'loading'; render();
+    api(rq[0], rq[1]).then(function (p) {
+      if (S.op !== o) return;
+      if (!p.confirmToken) { o.stage = 'form'; o.errs = ['O simulador não devolveu a prévia. Nada foi alterado.']; render(); return; }
+      o.preview = p.preview || {}; o.token = p.confirmToken; o.req = rq; o.stage = 'preview'; render();
+    }, function (e) { if (S.op !== o) return; o.stage = o.kind === 'edit' || o.kind === 'dup' ? 'form' : 'error'; o.errs = [demoMessage(e) + ' Nada foi alterado.']; render(); });
+  }
+  function confirmOp() {
+    var o = S.op; if (!o || o.stage !== 'preview') return;
+    if (o.kind === 'activate' && !o.ack) return;
+    o.stage = 'running'; render();
+    var q = Object.assign({}, o.req[1], { confirmToken: o.token });
+    api(o.req[0], q).then(function (p) {
+      o.result = dataOf(p) || {}; o.stage = 'done';
+      logAdd({ kind: o.kind, tool: o.req[0], type: o.type, ids: q.entityIds, changes: o.changes || { copies: q.copiesPerItem }, before: (o.preview.items || []).map(function (i) { return { id: i.id, current: i.current }; }), result: o.result, outcome: 'confirmado' });
+      S.loaded={}; S.reprov=null; render(); loadLevel(o.type, true).then(render, render);
+    }, function (e) {
+      var unsure = e && (e.code === 'server_unavailable' || e.code === 'upstream_error');
+      o.stage = unsure ? 'unsure' : 'error'; o.errs = [demoMessage(e)];
+      logAdd({ kind: o.kind, tool: o.req[0], type: o.type, ids: q.entityIds, changes: o.changes, outcome: unsure ? 'resultado incerto' : 'falhou', error: o.errs[0] });
+      render();
+    });
+  }
+  function kv(k, v) { return '<div class="kv"><span class="mut">' + esc(k) + '</span><strong>' + v + '</strong></div>'; }
+  function fmtVal(k, v) { var cur = S.account.currency; if (v == null) return DASH; if (/Cents$/.test(k)) return CT.money(CT.fromMinor(v, cur), cur); if (k === 'status') return esc(ST[v] || v); return esc(v); }
+  function vOp() {
+    var o = S.op; if (!o) return '';
+    var t = LV[o.type], n = o.items.length, title = { edit: n === 1 ? 'Editar ' + t[1] : 'Edição em massa: ' + n + ' ' + t[2], dup: 'Duplicar ' + n + ' ' + t[n === 1 ? 1 : 2], pause: 'Pausar ' + n + ' ' + t[n === 1 ? 1 : 2], activate: 'Ativar ' + n + ' ' + t[n === 1 ? 1 : 2] }[o.kind];
+    var h = '<div class="dh"><div><h2>' + esc(title) + '</h2><div class="mut small">' + esc(n === 1 ? o.items[0].name + ' · ' + o.items[0].id : 'Campo vazio fica como está em cada item.') + '</div></div><button class="b" data-act="closeop">Fechar</button></div>';
+    if (o.errs.length) h += '<div class="alert bad" role="alert">' + o.errs.map(esc).join('<br>') + '</div>';
+    if (o.stage === 'form' && o.kind === 'edit') {
+      h += CT.FIELDS[o.type].map(function (f) { return field(f, o.form[f[0]] || ''); }).join('');
+      h += '<p class="mut small">Público, posicionamentos, pixel e criativo não mudam por edição no simulador. Para trocar esses, crie pelo Turbo Launch. Ligar e pausar ficam nos botões da tabela.</p><button class="b pri" data-act="preview">Ver prévia da alteração</button>';
+    } else if (o.stage === 'form' && o.kind === 'dup') {
+      h += '<label class="lb">Cópias de cada item (1 a 99)<input class="in" type="text" inputmode="numeric" data-o="copies" value="' + esc(o.copies) + '"></label>';
+      if (o.type !== 'ad') h += '<label class="ck"><input type="checkbox" data-o="deep"' + (o.deep ? ' checked' : '') + '> Copiar também o que está dentro</label>';
+      h += '<p class="mut small">As cópias nascem sempre pausadas. Para duplicar trocando página, link ou criativo, use o Turbo Launch com esta campanha como modelo.</p><button class="b pri" data-act="preview">Ver prévia da duplicação</button>';
+    } else if (o.stage === 'loading') h += '<p>Pedindo a prévia ao simulador.</p>';
+    else if (o.stage === 'preview') {
+      var p = o.preview;
+      h += '<h3>Prévia do simulador</h3>';
+      if (o.note) h += '<div class="alert warn">' + esc(o.note) + '</div>';
+      if (o.kind === 'dup') h += kv('Origens', (p.sources || []).length) + kv('Cópias no total', esc(p.totalCopies)) + kv('Situação das cópias', esc(ST[p.copiesStatus] || p.copiesStatus)) + kv('Custo extra estimado', p.quota && p.quota.extraCostUsd != null ? CT.money(p.quota.extraCostUsd, 'USD') : DASH) + (p.sources || []).map(function (s) { return '<div class="it"><strong>' + esc(s.name) + '</strong><div class="mut small">' + esc(s.id) + (s.adsInside != null ? ' · ' + s.adsInside + ' anúncios dentro' : '') + '</div></div>'; }).join('');
+      else {
+        h += kv('Itens pedidos', esc(p.requestedCount)) + kv('Itens que serão alterados', esc(p.willEditCount));
+        (p.items || []).forEach(function (i) {
+          h += '<div class="it"><strong>' + esc(i.name) + '</strong>' + Object.keys(i.next || {}).map(function (k) { return '<div class="diff"><span class="mut">' + esc(k.replace(/Cents$/, '')) + '</span> ' + fmtVal(k, (i.current || {})[k]) + ' → <b>' + fmtVal(k, i.next[k]) + '</b></div>'; }).join('') + '</div>';
+        });
+        if (p.itemsNotShown) h += '<p class="mut small">Mais ' + esc(p.itemsNotShown) + ' itens não listados.</p>';
+        (p.warnings || []).forEach(function (w) { h += '<div class="alert warn">' + esc(typeof w === 'string' ? w : JSON.stringify(w)) + '</div>'; });
+        if (p.note) h += '<p class="mut small">' + esc(p.note) + '</p>';
+      }
+      if (o.kind === 'activate') h += '<label class="ck"><input type="checkbox" data-o="ack"' + (o.ack ? ' checked' : '') + '> Confirmo a ativação simulada, sem gastos reais.</label>';
+      h += '<div class="row"><button class="b" data-act="backop">Voltar</button><button class="b pri" data-act="confirm"' + (o.kind === 'activate' && !o.ack ? ' disabled' : '') + '>Confirmar simulação</button></div><p class="mut small">Nada muda antes de confirmar. A alteração fica nesta aba até recarregar.</p>';
+    } else if (o.stage === 'running') h += '<p>Enviando ao simulador.</p>';
+    else if (o.stage === 'done') h += '<div class="alert ok" role="status">Simulação concluída.</div>' + Object.keys(o.result).filter(function (k) { return typeof o.result[k] !== 'object'; }).slice(0, 8).map(function (k) { return kv(k, esc(o.result[k])); }).join('') + '<p class="mut small">Alteração aplicada somente nesta simulação.</p>';
+    else if (o.stage === 'unsure') h += '<div class="alert warn" role="alert">Resultado incerto: o pedido pode ter sido aplicado. Não repita. Aperte Atualizar e confira a lista antes de tentar de novo.</div>';
+    return '<aside class="drawer" aria-label="' + esc(title) + '">' + h + '</aside>';
+  }
+
+  // ---------- Turbo Launch ----------
+  function loadLaunch() {
+    return run('Lendo filas, páginas e mídia', function () {
+      return api('list_bulk_campaigns', { filters: { limit: 30 } }).then(function (p) { S.bulks = arr(dataOf(p)); return api('list_pages', { adAccountId: S.account.id }); })
+        .then(function (p) { S.L.pagesList = arr(dataOf(p)).map(function (x) { return { id: String(x.facebookPageId || x.pageId || x.facebookId || x.id), name: x.name || x.pageName || '' }; }); return api('list_media', { limit: 100 }); })
+        .then(function (p) { S.L.mediaList = arr(dataOf(p)); });
+    });
+  }
+  function pickModel(id) {
+    S.L.model = id; S.L.cfg = null; if (!id) { render(); return; }
+    run('Lendo a configuração do modelo', function () {
+      return api('get_reuse_config', { bulkUploadId: id }).then(function (p) {
+        var c = (dataOf(p) || {}).config; if (!c || !c.mode) throw { message: 'Essa fila não tem configuração reaproveitável.' };
+        S.op = null; var L = S.L; L.cfg = c; L.name = (c.name || '') + ' v2'; L.budget = String(c.campaignBudget != null ? c.campaignBudget : c.adSetBudget || '').replace('.', ','); L.sets = String(c.adSetCount || 1); L.urls = c.websiteUrl || '';
+        L.headline = c.headline || ''; L.primaryText = c.primaryText || ''; L.description = c.description || ''; L.pages = {}; if (c.pageId) L.pages[String(c.pageId)] = true; L.media = {}; (c.selectedCreatives || []).forEach(function (m) { L.media[m.mediaId] = true; });
+      });
+    });
+  }
+  function launchPlan() {
+    var L = S.L, urls = L.urls.split(/\s+/).filter(Boolean), pgs = Object.keys(L.pages).filter(function (k) { return L.pages[k]; }), med = (L.mediaList || []).filter(function (m) { return L.media[m.id]; });
+    return CT.launchPlan({ pages: pgs, urls: urls, sets: L.sets, creatives: med, budget: L.budget, budgetType: L.cfg && L.cfg.budgetType === 'ABO' ? 'ABO' : 'CBO' });
+  }
+  // a mesma lista de configuracoes alimenta a validacao, a previa e o envio
+  function launchConfigs(plan) {
+    var L = S.L, med = (L.mediaList || []).filter(function (m) { return L.media[m.id]; }), b = CT.num(L.budget);
+    return plan.combos.map(function (cb, i) {
+      var c = JSON.parse(JSON.stringify(L.cfg));
+      delete c.batchId; delete c.campaignGroups; delete c.totalCampaigns;
+      c.name = L.name.trim() + (plan.combos.length > 1 ? ' ' + (i + 1) : ''); c.status = 'PAUSED'; c.pageId = cb.page; c.pageIds = [cb.page]; c.websiteUrl = cb.url;
+      c.headline = L.headline; c.primaryText = L.primaryText; c.description = L.description;
+      c.selectedCreatives = med.map(function (m) { return { name: m.filename, type: m.mediaType || 'IMAGE', mediaId: m.id }; });
+      c.creativeLevel = 'AD'; c.campaignCount = 1; c.adSetCount = plan.sets; c.adsPerAdSet = plan.adsPerAdSet; c.antiSpyDistribution = [{ pageId: cb.page, adsCount: plan.sets * plan.adsPerAdSet }];
+      if (c.budgetType === 'ABO') c.adSetBudget = b; else c.campaignBudget = b;
+      return c;
+    });
+  }
+  function launchPreview() {
+    var L = S.L, plan = launchPlan(), errs = [], b = CT.num(L.budget);
+    if (!/^[1-9][0-9]*$/.test(L.sets) || plan.items>2000) errs.push('Use conjuntos inteiros positivos e até 2.000 itens por simulação.');
+    if (!L.cfg) errs.push('Escolha um modelo.'); if (!L.name.trim()) errs.push('Dê um nome.'); if (!plan.combos.length) errs.push('Marque ao menos uma página e informe ao menos um link.');
+    if (!plan.adsPerAdSet) errs.push('Marque ao menos um criativo.'); if (b == null || b <= 0) errs.push('Informe o orçamento por dia.');
+    L.urls.split(/\s+/).filter(Boolean).forEach(function (u) { if (!/^https:\/\/\S+$/.test(u)) errs.push('Link inválido: ' + u); });
+    errs = errs.concat(CT.firewall(S.limits, { perCampaign: b, batchDaily: plan.daily, items: plan.items }));
+    if (errs.length) { S.op = { kind: 'launch', stage: 'form', errs: errs }; render(); return; }
+    var cfgs = launchConfigs(plan), o = S.op = { kind: 'launch', stage: 'loading', errs: [], plan: plan, drafts: [] }; render();
+    cfgs.reduce(function (pr, c) {
+      return pr.then(function () { return api('validate_bulk_draft', { adAccountId: S.account.id, config: c }); }).then(function (p) {
+        var v = dataOf(p) || {}; if (v.valid === false) throw { message: 'Preflight recusou "' + c.name + '": ' + JSON.stringify(v.errors || '').slice(0, 300) };
+        return api('save_bulk_draft', { config: c, name: c.name });
+      }).then(function (p) {
+        var id = (dataOf(p) || {}).draftId; if (!id) throw { message: 'O simulador não devolveu o código do rascunho.' };
+        var key = CT.uuid(); return api('submit_bulk_draft', { draftId: id, idempotencyKey: key }).then(function (pv) { if (!pv.confirmToken) throw { message: 'O simulador salvou o rascunho "' + c.name + '", mas não liberou o envio.' }; o.drafts.push({ id: id, key: key, token: pv.confirmToken, preview: pv.preview || {}, cfg: c, state: 'pronto' }); });
+      });
+    }, Promise.resolve()).then(function () { if (S.op === o) { o.stage = 'preview'; render(); } }, function (e) { if (S.op === o) { o.stage = 'form'; o.errs = [demoMessage(e) + ' Nenhuma campanha foi criada.' + (o.drafts.length ? ' ' + o.drafts.length + ' rascunhos ficaram salvos no simulador.' : '')]; render(); } });
+  }
+  function launchConfirm() {
+    var o = S.op; if (!o || o.stage !== 'preview') return; o.stage = 'running'; render();
+    o.drafts.reduce(function (pr, d) {
+      return pr.then(function () {
+        if (o.halt) { d.state = 'não enviado'; return; }
+        d.state = 'enviando'; render();
+        return api('submit_bulk_draft', { draftId: d.id, idempotencyKey: d.key, confirmToken: d.token }).then(function (p) { d.result = dataOf(p) || {}; d.state = 'enfileirado'; logAdd({ kind: 'launch', tool: 'submit_bulk_draft', draftId: d.id, name: d.cfg.name, result: d.result, outcome: 'confirmado' }); },
+          function (e) { var unsure = e && (e.code === 'server_unavailable' || e.code === 'upstream_error'); d.state = unsure ? 'resultado incerto' : 'falhou'; d.error = demoMessage(e); if (unsure) o.halt = true; logAdd({ kind: 'launch', tool: 'submit_bulk_draft', draftId: d.id, name: d.cfg.name, outcome: d.state, error: d.error }); });
+      });
+    }, Promise.resolve()).then(function () { o.stage = 'done'; S.stale = true; S.reprov = null; S.loaded = {}; render(); });
+  }
+  function vLaunch() {
+    var L = S.L, o = S.op && S.op.kind === 'launch' ? S.op : null, cur = S.account ? S.account.currency : 'USD';
+    if (!S.bulks || !L.pagesList) return '<section class="card pad"><h2>Turbo Launch</h2><p>Experimente um lote fictício. Carregue os modelos, escolha um exemplo e revise as combinações antes de confirmar.</p><button class="b pri" data-act="loadlaunch">Carregar modelos, páginas e mídia</button></section>';
+    var h = '<section class="card pad"><h2>Turbo Launch</h2><p class="mut">Público, pixel, objetivo e posicionamentos vêm do modelo. Você muda nome, orçamento, páginas, links, criativos e textos. Tudo nasce pausado.</p>';
+    h += '<label class="lb">Modelo (fila anterior)<select class="in" data-act="model"' + (o && o.stage !== 'form' ? ' disabled' : '') + '><option value="">Escolha</option>' + S.bulks.map(function (b) { return '<option value="' + esc(b.id) + '"' + (L.model === b.id ? ' selected' : '') + '>' + esc(b.name) + ' · ' + esc(b.description || '') + '</option>'; }).join('') + '</select></label>';
+    if (o && o.errs.length) h += '<div class="alert bad" role="alert">' + o.errs.map(esc).join('<br>') + '</div>';
+    if (L.cfg && (!o || o.stage === 'form')) {
+      var plan = launchPlan();
+      h += '<div class="two"><div class="col"><div class="g2"><label class="lb">Nome<input class="in" data-l="name" value="' + esc(L.name) + '"></label><label class="lb">Orçamento por dia (' + esc(cur) + ', ' + (L.cfg.budgetType === 'ABO' ? 'por conjunto' : 'por campanha') + ')<input class="in" inputmode="decimal" data-l="budget" value="' + esc(L.budget) + '"></label><label class="lb">Conjuntos por campanha<input class="in" inputmode="numeric" data-l="sets" value="' + esc(L.sets) + '"></label></div>' +
+        '<fieldset><legend>Páginas (cada página gera uma campanha por link)</legend>' + (L.pagesList.length ? L.pagesList.map(function (p) { return '<label class="ck"><input type="checkbox" data-lp="' + esc(p.id) + '"' + (L.pages[p.id] ? ' checked' : '') + '> ' + esc(p.name) + ' <span class="mut small">' + esc(p.id) + '</span></label>'; }).join('') : '<p class="mut">Nenhuma página veio do simulador.</p>') + '</fieldset>' +
+        '<label class="lb">Links de destino, um por linha<textarea class="in" rows="3" data-l="urls">' + esc(L.urls) + '</textarea></label>' +
+        '<fieldset><legend>Criativos (cada um vira um anúncio em cada conjunto)</legend><div class="media">' + L.mediaList.map(function (m) { return '<label class="ck"><input type="checkbox" data-lm="' + esc(m.id) + '"' + (L.media[m.id] ? ' checked' : '') + '> ' + esc(m.filename) + ' <span class="mut small">' + esc(m.aspectRatio || '') + '</span></label>'; }).join('') + '</div></fieldset>' +
+        '<label class="lb">Título<input class="in" data-l="headline" value="' + esc(L.headline) + '"></label><label class="lb">Texto principal<textarea class="in" rows="3" data-l="primaryText">' + esc(L.primaryText) + '</textarea></label><label class="lb">Descrição<input class="in" data-l="description" value="' + esc(L.description) + '"></label></div>' +
+        '<div class="sum" id="plan">' + planBox(plan, cur) + '</div></div>';
+    } else if (o && o.stage === 'loading') h += '<p>Validando, salvando os rascunhos e pedindo a prévia ao simulador.</p>';
+    else if (o && (o.stage === 'preview' || o.stage === 'running' || o.stage === 'done')) {
+      h += '<h3>' + (o.stage === 'preview' ? 'Prévia do simulador' : o.stage === 'running' ? 'Enviando' : 'Resultado') + '</h3><div class="scroll"><table class="t"><thead><tr><th scope="col" class="l">Campanha</th><th scope="col" class="l">Página</th><th scope="col" class="l">Link</th><th scope="col">Itens</th><th scope="col">Custo extra</th><th scope="col" class="l">Situação</th></tr></thead><tbody>' +
+        o.drafts.map(function (d) { var q = d.preview.quota || {}; return '<tr><th scope="row" class="l">' + esc(d.cfg.name) + '</th><td class="l">' + esc(d.cfg.pageId) + '</td><td class="l wrap">' + esc(d.cfg.websiteUrl) + '</td><td>' + esc(d.preview.totalItems) + '</td><td>' + (q.extraCost != null ? CT.money(q.extraCost, 'USD') : DASH) + '</td><td class="l">' + esc(d.state) + (d.error ? '<div class="small">' + esc(d.error) + '</div>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<div class="sum">' + planBox(o.plan, cur) + '</div>';
+      if (o.stage === 'preview') h += '<div class="row"><button class="b" data-act="launchback">Voltar e ajustar</button><button class="b pri" data-act="launchconfirm">Simular criação pausada</button></div><p class="mut small">Os rascunhos já estão salvos no simulador. A confirmação cria apenas exemplos locais.</p>';
+      if (o.stage === 'done') h += (o.halt ? '<div class="alert warn" role="alert">Um envio ficou com resultado incerto e os seguintes não foram enviados. Confira a fila antes de repetir.</div>' : '') + '<div class="row"><button class="b pri" data-act="go" data-v="fila">Abrir a fila</button><button class="b" data-act="launchback">Novo lançamento</button></div>';
+    }
+    return h + '</section>';
+  }
+  function planBox(p, cur) { return '<h3>Resumo do lote</h3>' + kv('Campanhas', p.campaigns) + kv('Conjuntos', p.adsets) + kv('Anúncios', p.ads) + kv('Orçamento planejado', CT.money(p.daily, cur) + ' por dia') + kv('Situação', 'Pausadas') + '<p class="mut small">Páginas × links = campanhas. Limites do Turbo Guard: ' + CT.money(S.limits.perCampaign, cur) + ' por campanha, ' + CT.money(S.limits.perBatch, cur) + ' por lote.</p><button class="b pri" data-act="launchpreview">Preflight e prévia</button>'; }
+
+  // ---------- fila, ativos, guard, status ----------
+  function vFila() {
+    if (!S.bulks) return '<section class="card pad"><h2>Fila e histórico</h2><button class="b pri" data-act="loadfila">Carregar filas do simulador</button></section>';
+    var h = '<section class="card"><div class="pad"><h2>Filas de criação</h2></div><div class="scroll"><table class="t"><thead><tr><th scope="col" class="l">Fila</th><th scope="col" class="l">Situação</th><th scope="col">Itens</th><th scope="col">Sucesso</th><th scope="col">Falhas</th><th scope="col">Progresso</th><th scope="col" class="l">Ações</th></tr></thead><tbody>' +
+      (S.bulks.length ? S.bulks.map(function (b) { return '<tr><th scope="row" class="l">' + esc(b.name) + '<div class="mut small">' + esc(b.description || '') + ' · ' + esc(String(b.createdAt || '').slice(0, 16).replace('T', ' ')) + '</div></th><td class="l"><span class="chip ' + (b.status === 'COMPLETED' && !b.failedItems ? 'ok' : b.failedItems ? 'bad' : 'warn') + '">' + esc(b.status) + '</span></td><td>' + esc(b.totalItems) + '</td><td>' + esc(b.successItems) + '</td><td>' + esc(b.failedItems) + '</td><td>' + (b.progress != null ? esc(b.progress) + '%' : DASH) + '</td><td class="l"><button class="b sm" data-act="bulk" data-id="' + esc(b.id) + '">Ver itens</button></td></tr>'; }).join('') : '<tr><td class="l" colspan="7">Nenhuma fila.</td></tr>') + '</tbody></table></div></section>';
+    if (S.bulkOpen) h += '<section class="card"><div class="pad"><h2>Itens da fila: ' + esc(S.bulkOpen.name || '') + '</h2></div><div class="scroll"><table class="t"><thead><tr><th scope="col" class="l">Tipo</th><th scope="col" class="l">Situação</th><th scope="col" class="l">Código simulado</th><th scope="col" class="l">Detalhe</th></tr></thead><tbody>' + arr(S.bulkOpen).map(function (i) { return '<tr><th scope="row" class="l">' + esc(i.itemType) + '</th><td class="l">' + esc(i.status) + '</td><td class="l">' + esc(i.facebookId || DASH) + '</td><td class="l wrap">' + esc(i.errorMessage || i.error || (i.config && i.config.name) || i.mediaName || '') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+    var ops = S.log.filter(function (e) { return e.mode === S.mode && (e.kind === 'edit' || e.kind === 'dup' || e.kind === 'pause' || e.kind === 'activate'); }).slice(0, 15);
+    h += '<section class="card pad"><h2>Edições e duplicações enviadas por esta página</h2>' + (ops.length ? ops.map(function (e) { return '<div class="it"><strong>' + esc(e.kind) + ' · ' + esc(e.type) + ' · ' + esc(e.outcome) + '</strong><div class="mut small">' + esc(e.at.slice(0, 16).replace('T', ' ')) + ' · ' + esc((e.ids || []).length) + ' itens · ' + esc(JSON.stringify(e.result || e.error || '').slice(0, 160)) + '</div></div>'; }).join('') : '<p class="mut">Nenhuma ainda.</p>') + '</section>';
+    return h;
+  }
+  function vAtivos() {
+    if (!S.assets) return '<section class="card pad"><h2>Contas, páginas e mídia</h2><button class="b pri" data-act="loadativos">Carregar do simulador</button></section>';
+    var a = S.assets;
+    return '<section class="card"><div class="pad"><h2>Contas de anúncio</h2></div><div class="scroll"><table class="t"><thead><tr><th scope="col" class="l">Conta</th><th scope="col" class="l">BM</th><th scope="col" class="l">Moeda e fuso</th><th scope="col" class="l">Situação</th><th scope="col" class="l">Pode criar</th></tr></thead><tbody>' + S.accounts.map(function (x) { return '<tr><th scope="row" class="l">' + esc(x.name) + '<div class="mut small">' + esc(x.facebookAdAccountId) + '</div></th><td class="l">' + esc(x.businessName || DASH) + '</td><td class="l">' + esc(x.currency) + ' · ' + esc(x.timezone || DASH) + '</td><td class="l">' + esc(x.accountStatus || DASH) + '</td><td class="l">' + (x.disponivelParaCriar === false ? 'Não: ' + esc(x.motivoIndisponivel || '') : x.disponivelParaCriar ? 'Sim' : DASH) + '</td></tr>'; }).join('') + '</tbody></table></div></section>' +
+      '<section class="card pad"><h2>Páginas</h2>' + (a.pages.length ? a.pages.map(function (p) { return '<div class="it"><strong>' + esc(p.name) + '</strong> <span class="mut small">' + esc(p.id) + '</span></div>'; }).join('') : '<p class="mut">Nenhuma página veio do simulador.</p>') + '</section>' +
+      '<section class="card"><div class="pad"><h2>Biblioteca de mídia</h2></div><div class="scroll"><table class="t"><thead><tr><th scope="col" class="l">Arquivo</th><th scope="col" class="l">Tipo</th><th scope="col" class="l">Formato</th><th scope="col" class="l">Etiquetas</th></tr></thead><tbody>' + a.media.map(function (m) { return '<tr><th scope="row" class="l">' + esc(m.filename) + '</th><td class="l">' + esc(m.mediaType) + '</td><td class="l">' + esc(m.aspectRatio || DASH) + '</td><td class="l wrap">' + esc((m.tags || []).join(', ')) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+  }
+  function vReprov() {
+    if (!S.reprov) return '<section class="card pad"><h2>Reprovações e análise</h2><button class="b pri" data-act="loadreprov">Consultar anúncios com pendência</button></section>';
+    return '<section class="card"><div class="pad"><h2>Anúncios reprovados, com problema ou em análise</h2></div><div class="scroll"><table class="t"><thead><tr><th scope="col" class="l">Anúncio</th><th scope="col" class="l">Campanha</th><th scope="col" class="l">Situação simulada</th></tr></thead><tbody>' + (S.reprov.length ? S.reprov.map(function (x) { return '<tr><th scope="row" class="l">' + esc(x.name) + '<div class="mut small">' + esc(x.id) + '</div></th><td class="l">' + esc(campName(x.campaignId)) + '</td><td class="l">' + chip(x.effectiveStatus) + '</td></tr>'; }).join('') : '<tr><td class="l" colspan="3">Nenhum anúncio com pendência agora.</td></tr>') + '</tbody></table></div></section><p class="mut small">O motivo da reprovação ainda não é lido nesta versão.</p>';
+  }
+  function vGuard() {
+    var cur = S.account ? S.account.currency : 'USD';
+    return '<section class="card pad"><h2>Budget Firewall</h2><p class="mut">Limites conferidos antes de qualquer prévia de edição, duplicação ou lançamento feita por esta página.</p><div class="g2"><label class="lb">Máximo por campanha por dia (' + esc(cur) + ')<input class="in" inputmode="decimal" data-g="perCampaign" value="' + esc(S.limits.perCampaign) + '"></label><label class="lb">Máximo por lote por dia (' + esc(cur) + ')<input class="in" inputmode="decimal" data-g="perBatch" value="' + esc(S.limits.perBatch) + '"></label><label class="lb">Máximo de itens por lote<input class="in" inputmode="numeric" data-g="maxItems" value="' + esc(S.limits.maxItems) + '"></label></div><p class="mut small">Os limites são temporários e valem somente nesta aba.</p></section>' +
+      '<section class="card"><div class="pad"><h2>Auditoria</h2><p class="mut">Cada operação confirmada por esta página, com antes, depois e resultado. O histórico é apagado ao recarregar.</p></div><div class="scroll"><table class="t"><thead><tr><th scope="col" class="l">Quando</th><th scope="col" class="l">Modo</th><th scope="col" class="l">Operação</th><th scope="col" class="l">Resultado</th><th scope="col" class="l">Detalhe</th></tr></thead><tbody>' + (S.log.length ? S.log.slice(0, 60).map(function (e) { return '<tr><th scope="row" class="l">' + esc(e.at.slice(0, 19).replace('T', ' ')) + '</th><td class="l">' + esc(e.mode) + '</td><td class="l">' + esc(e.kind) + ' ' + esc(e.type || '') + '</td><td class="l">' + esc(e.outcome) + '</td><td class="l wrap small">' + esc(JSON.stringify({ ids: e.ids, mudancas: e.changes, antes: e.before, resultado: e.result, erro: e.error }).slice(0, 420)) + '</td></tr>'; }).join('') : '<tr><td class="l" colspan="5">Nenhuma operação registrada.</td></tr>') + '</tbody></table></div></section>';
+  }
+  function vStatus() {
+    return '<section class="card"><div class="pad"><h2>Recursos da demonstração</h2><p class="mut">Todos os recursos usam exemplos fictícios nesta aba.</p></div><div class="scroll"><table class="t"><thead><tr><th scope="col" class="l">Módulo</th><th scope="col" class="l">Recurso</th><th scope="col" class="l">Estado</th><th scope="col" class="l">Observação</th></tr></thead><tbody>' + window.CT_STATUS.map(function (r) { return '<tr><th scope="row" class="l">' + esc(r[0]) + '</th><td class="l wrap">' + esc(r[1]) + '</td><td class="l"><span class="chip ' + (r[2] === 'Demo' ? 'ok' : r[2] === 'Bloqueado' ? 'bad' : r[2] === 'Planejado' ? '' : 'warn') + '">' + esc(r[2]) + '</span></td><td class="l wrap small">' + esc(r[3]) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+  }
+
+  // ---------- moldura ----------
+  function render() {
+    var keep = document.activeElement, kid = keep && keep.getAttribute && (keep.getAttribute('data-keep')), pos = kid ? keep.selectionStart : null;
+    document.documentElement.setAttribute('data-theme', S.theme || '');
+    var acc = S.account, title = { camp: 'Campanhas', launch: 'Turbo Launch', fila: 'Fila e histórico', ativos: 'Ativos', reprov: 'Reprovações', guard: 'Turbo Guard', status: 'Recursos da demonstração' }[S.view];
+    var nav = NAV.map(function (g) { return '<div class="ng">' + g[0] + '</div>' + g[1].map(function (i) { return '<button type="button" class="ni" aria-current="' + (S.view === i[0] ? 'page' : 'false') + '" data-act="go" data-v="' + i[0] + '">' + i[1] + '</button>'; }).join(''); }).join('');
+    var body = { camp: vCamp, launch: vLaunch, fila: vFila, ativos: vAtivos, reprov: vReprov, guard: vGuard, status: vStatus }[S.view]();
+    document.getElementById('app').innerHTML =
+      '<nav class="side" aria-label="Menu"><div class="logo"><span aria-hidden="true">⚡</span> Campanhas <b>Turbo</b></div>' + nav + '<div class="mode"><button class="ni" data-act="reset">↺ Reiniciar demonstração</button><button type="button" class="ni" data-act="theme">Tema: ' + (S.theme === 'dark' ? 'escuro' : S.theme === 'light' ? 'claro' : 'do sistema') + '</button></div></nav>' +
+      '<main><div class="banner demo" role="status">DEMONSTRAÇÃO &nbsp; · &nbsp; Dados fictícios. Nenhuma conta conectada ou cobrança real.</div>' +
+      '<header class="top"><h1>' + title + '</h1><span class="grow"></span><select class="in auto" data-act="account" aria-label="Conta de anúncio">' + (S.accounts.length ? S.accounts.map(function (a) { return '<option value="' + esc(a.id) + '"' + (acc && acc.id === a.id ? ' selected' : '') + '>' + esc(a.name) + ' · ' + esc(a.businessName || '') + ' · ' + esc(a.currency) + '</option>'; }).join('') : '<option>Sem conta</option>') + '</select>' +
+      '<select class="in auto" data-act="period" aria-label="Período">' + PERIODS.map(function (p) { return '<option value="' + p[0] + '"' + (S.period === p[0] ? ' selected' : '') + '>' + p[1] + '</option>'; }).join('') + '</select>' +
+      (S.view === 'camp' ? '<input class="in auto" type="search" data-keep="q" aria-label="Buscar por nome ou código" placeholder="Buscar por nome ou código" value="' + esc(S.q) + '">' : '') + '<button class="b" data-act="refresh">Atualizar</button></header>' +
+      (S.busy ? '<div class="alert info" role="status">' + esc(S.busy) + '.</div>' : '') + (S.err ? '<div class="alert bad" role="alert">' + esc(S.err) + ' <button class="b sm" data-act="refresh">Tentar de novo</button></div>' : '') + (acc && acc.timezone ? '<p class="mut small">Fuso da conta: ' + esc(acc.timezone) + '. Moeda: ' + esc(acc.currency) + '.</p>' : '') + body + '<footer>Campanhas Turbo · Demo 1.0 — Recarregar restaura os exemplos e apaga o histórico e as preferências.</footer></main>' + (S.op && S.op.kind !== 'launch' ? vOp() : '');
+    if (kid) { var el = document.querySelector('[data-keep="' + kid + '"]'); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} } }
+  }
+  var qTimer = null;
+  document.addEventListener('input', function (ev) {
+    var t = ev.target, d = t.dataset;
+    if (d.keep === 'q') { S.q = t.value; clearTimeout(qTimer); qTimer = setTimeout(render, 200); }
+    else if (d.f && S.op) S.op.form[d.f] = t.value;
+    else if (d.o && S.op && t.type !== 'checkbox') S.op[d.o] = t.value;
+    else if (d.l) { S.L[d.l] = t.value; var pb = document.getElementById('plan'); if (pb && S.account) pb.innerHTML = planBox(launchPlan(), S.account.currency); }
+    else if (d.g) { var n = CT.num(t.value); if (n != null && n > 0) { S.limits[d.g] = n;  } }
+  });
+  document.addEventListener('change', function (ev) {
+    var t = ev.target, d = t.dataset, a = d.act;
+    if (a === 'account') { S.account = S.accounts.filter(function (x) { return x.id === t.value; })[0] || S.account; S.sel = { campaign: {}, adset: {}, ad: {} }; S.bulks = S.assets = S.reprov = null; refreshAll(false); }
+    else if (a === 'period') { S.period = t.value;  refreshAll(false); }
+    else if (a === 'model') pickModel(t.value);
+    else if (a === 'pick') { var s = S.sel[S.level]; if (t.checked) s[d.id] = true; else delete s[d.id]; if (S.level === 'campaign') { S.loaded.adset = S.loaded.ad = false; } render(); }
+    else if (a === 'all') { var s2 = S.sel[S.level]; viewRows().forEach(function (x) { if (t.checked) s2[x.id] = true; else delete s2[x.id]; }); if (S.level === 'campaign') { S.loaded.adset = S.loaded.ad = false; } render(); }
+    else if (d.o && S.op && t.type === 'checkbox') { S.op[d.o] = t.checked; render(); }
+    else if (d.lp) { S.L.pages[d.lp] = t.checked; render(); }
+    else if (d.lm) { S.L.media[d.lm] = t.checked; render(); }
+    else if (d.f && S.op) S.op.form[d.f] = t.value;
+  });
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-act]'); if (!t || t.tagName === 'SELECT' || t.tagName === 'INPUT') return;
+    var a = t.dataset.act, d = t.dataset;
+    if (a === 'go') { S.view = d.v; if (S.op && S.op.kind !== 'launch') S.op = null; render(); if (d.v === 'camp' && !S.loaded[S.level]) refreshAll(false); if (d.v === 'fila' && S.stale) { S.stale = false; loadFila(); } }
+    else if (a === 'reset' && window.confirm('Restaurar os exemplos e apagar o histórico, limites e preferências desta demonstração?')) {
+      window.location.reload();
+    }
+    else if (a === 'theme') { S.theme = S.theme === '' ? 'dark' : S.theme === 'dark' ? 'light' : '';  render(); }
+    else if (a === 'refresh') { if (S.view === "reprov") { S.reprov = null; render(); } else if (S.view === "fila") { S.bulks = null; loadFila(); } else refreshAll(true); }
+    else if (a === 'level') { S.level = d.l; render(); if (!S.loaded[S.level]) run('Lendo ' + LV[S.level][2] + ' no simulador', function () { return loadLevel(S.level, false); }); }
+    else if (a === 'filter') { S.filter = d.f; render(); }
+    else if (a === 'sort') { if (S.sort.k === d.k) S.sort.dir = -S.sort.dir; else S.sort = { k: d.k, dir: d.k === 'name' ? 1 : -1 }; render(); }
+    else if (a === 'clear') { S.sel[S.level] = {}; if (S.level === 'campaign') S.loaded.adset = S.loaded.ad = false; render(); }
+    else if (a === 'edit' || a === 'dup' || a === 'pause' || a === 'activate') openOp(a, selected());
+    else if (a === 'edit1') openOp('edit', S.rows[S.level].filter(function (r) { return r.id === d.id; }));
+    else if (a === 'preview') preview();
+    else if (a === 'backop') { S.op.stage = 'form'; if (S.op.kind === 'pause' || S.op.kind === 'activate') S.op = null; render(); }
+    else if (a === 'confirm') confirmOp();
+    else if (a === 'closeop') { S.op = null; render(); }
+    else if (a === 'loadlaunch') loadLaunch();
+    else if (a === 'launchpreview') launchPreview();
+    else if (a === 'launchback') { S.op = null; render(); }
+    else if (a === 'launchconfirm') launchConfirm();
+    else if (a === 'loadfila') loadFila();
+    else if (a === 'bulk') run('Lendo os itens da fila', function () { return api('get_bulk_progress', { bulkUploadId: d.id }).then(function (p) { S.bulkOpen = dataOf(p) || {}; }); });
+    else if (a === 'loadativos') run('Lendo contas, páginas e mídia', function () { return loadAccounts().then(function () { return api('list_pages', { adAccountId: S.account.id }); }).then(function (p) { var pg = arr(dataOf(p)).map(function (x) { return { id: String(x.facebookPageId || x.pageId || x.facebookId || x.id), name: x.name || x.pageName || '' }; }); return api('list_media', { limit: 100 }).then(function (m) { S.assets = { pages: pg, media: arr(dataOf(m)) }; }); }); });
+    else if (a === 'loadreprov') run('Consultando anúncios com pendência', function () { return (S.loaded.campaign ? Promise.resolve() : loadLevel('campaign')).then(function () { return pages('list_ads', { adAccountId: S.account.id, effectiveStatus: ['DISAPPROVED', 'WITH_ISSUES', 'PENDING_REVIEW'], limit: 200 }); }).then(function (r) { S.reprov = r.items; }); });
+  });
+  function loadFila() { run('Lendo as filas', function () { return api('list_bulk_campaigns', { filters: { limit: 30 } }).then(function (p) { S.bulks = arr(dataOf(p)); S.bulkOpen = null; }); }); }
+  window.CT_APP = { S: S, boot: boot };
+  boot();
+})();
+</script>
+</body>
+</html>
